@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свой Мастер — сантехника и электрика в Саратове | Вызов мастера на дом</title>
+<meta name="description" content="Сантехника и электрика в Саратове: замена смесителей, унитазов, бойлеров, устранение засоров, розетки, выключатели, щитки, проводка. Приезд в день обращения, гарантия на работы.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+    color:#1c2733; background:#f4f6f8; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 18px; }
+  a { color:#0b62d6; text-decoration:none; }
+  h2 { font-size:clamp(24px,4.5vw,32px); margin-bottom:8px; color:#0e2233; letter-spacing:-.3px; }
+  h2 .accent { color:#f2760b; }
+  .sec-sub { color:#5b6b7a; margin-bottom:26px; font-size:15px; max-width:620px; }
+  .sec-title::before {
+    content:""; display:block; width:46px; height:4px; border-radius:2px;
+    background:linear-gradient(90deg,#f2760b,#ffb347); margin-bottom:12px;
+  }
+  section { padding:56px 0; }
+
+  /* ===== header ===== */
+  header {
+    background:rgba(14,34,51,.92); backdrop-filter:blur(10px);
+    color:#fff; padding:13px 0; position:sticky; top:0; z-index:50;
+    box-shadow:0 2px 16px rgba(0,0,0,.25); border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .hrow { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .logo { font-weight:900; font-size:clamp(17px,4vw,21px); letter-spacing:1.5px; text-transform:uppercase; }
+  .logo span { color:#f2760b; }
+  .hphone {
+    background:linear-gradient(135deg,#f2760b,#ff9436); color:#fff; font-weight:800;
+    padding:10px 18px; border-radius:12px; white-space:nowrap;
+    box-shadow:0 4px 14px rgba(242,118,11,.4); transition:transform .12s, box-shadow .15s;
+  }
+  .hphone:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(242,118,11,.5); }
+
+  /* ===== hero ===== */
+  .hero {
+    position:relative; overflow:hidden; color:#fff;
+    background:
+      radial-gradient(700px 340px at 85% 10%, rgba(242,118,11,.32), transparent 65%),
+      radial-gradient(520px 320px at 8% 90%, rgba(11,98,214,.30), transparent 65%),
+      linear-gradient(160deg,#0a1c2c 0%, #0e2233 55%, #12314a 100%);
+    padding:74px 0 64px;
+  }
+  .hero::after {
+    content:""; position:absolute; inset:0; opacity:.05; pointer-events:none;
+    background-image:radial-gradient(#fff 1px, transparent 1.4px);
+    background-size:26px 26px;
+  }
+  .hero .wrap { position:relative; z-index:2; }
+  .hero .kicker {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(242,118,11,.16); border:1px solid rgba(242,118,11,.45);
+    color:#ffc890; font-size:13px; font-weight:700; letter-spacing:.4px;
+    padding:7px 14px; border-radius:999px; margin-bottom:18px; text-transform:uppercase;
+  }
+  .hero h1 { font-size:clamp(27px,6vw,44px); font-weight:900; max-width:760px; line-height:1.15; letter-spacing:-.5px; }
+  .hero h1 em { font-style:normal; color:#ffb35c; }
+  .hero p { font-size:clamp(15px,3.6vw,18.5px); margin:16px 0 28px; max-width:620px; color:#c9d8e4; }
+  .btn {
+    display:inline-block; border:none; border-radius:12px; padding:15px 28px; font-weight:800; font-size:16px;
+    cursor:pointer; transition:transform .1s, filter .15s, box-shadow .15s; color:#fff; background:linear-gradient(135deg,#f2760b,#ff9436);
+    box-shadow:0 6px 18px rgba(242,118,11,.35);
+  }
+  .btn:hover { filter:brightness(1.07); transform:translateY(-2px); box-shadow:0 9px 24px rgba(242,118,11,.45); }
+  .btn:active { transform:translateY(1px); }
+  .btn.ghost { background:transparent; border:2px solid rgba(255,255,255,.45); box-shadow:none; color:#fff; }
+  .btn.ghost:hover { border-color:#f2760b; color:#ffb35c; box-shadow:none; }
+  .btn.green { background:linear-gradient(135deg,#25a244,#3ec35f); box-shadow:0 6px 18px rgba(37,162,68,.35); }
+  .btn.blue { background:linear-gradient(135deg,#0b62d6,#3a8ff0); box-shadow:0 6px 18px rgba(11,98,214,.35); }
+  .btn.wide { width:100%; }
+  .badges { display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
+  .badge {
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(4px); border-radius:12px; padding:9px 15px; font-size:14px; font-weight:600;
+    transition:background .2s;
+  }
+  .badge:hover { background:rgba(255,255,255,.16); }
+
+  /* ===== reveal on scroll ===== */
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  /* ===== services ===== */
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+  .card {
+    background:#fff; border-radius:16px; padding:24px;
+    box-shadow:0 4px 18px rgba(20,40,60,.08); border:1px solid #eef2f6;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover { transform:translateY(-4px); box-shadow:0 14px 32px rgba(20,40,60,.14); }
+  .card h3 { font-size:20px; margin-bottom:14px; display:flex; align-items:center; gap:11px; color:#0e2233; }
+  .card ul { list-style:none; }
+  .card li { padding:9px 0; border-bottom:1px dashed #e3e8ee; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:15px; }
+  .card li:last-child { border-bottom:none; }
+  .card li b { color:#f2760b; white-space:nowrap; font-size:14px; background:#fff4e9; padding:3px 9px; border-radius:8px; }
+  .ico {
+    width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-size:22px; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);
+  }
+  .ico.blue { background:#e7f0fd; } .ico.orange { background:#fff1e2; }
+
+  /* ===== steps ===== */
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; counter-reset:st; }
+  .step {
+    background:#fff; border-radius:16px; padding:22px; position:relative;
+    box-shadow:0 4px 18px rgba(20,40,60,.08); border:1px solid #eef2f6;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .step:hover { transform:translateY(-4px); box-shadow:0 14px 32px rgba(20,40,60,.13); }
+  .step .num {
+    width:38px; height:38px; border-radius:50%;
+    background:linear-gradient(135deg,#f2760b,#ff9436); color:#fff; font-weight:900;
+    display:flex; align-items:center; justify-content:center; margin-bottom:12px;
+    box-shadow:0 4px 12px rgba(242,118,11,.35);
+  }
+  .step b { display:block; margin-bottom:6px; color:#0e2233; }
+  .step p, .card p { color:#46535f; font-size:14.5px; }
+
+  /* ===== why ===== */
+  .why {
+    background:
+      radial-gradient(600px 300px at 90% 0%, rgba(242,118,11,.18), transparent 60%),
+      linear-gradient(160deg,#0a1c2c,#0e2233);
+    color:#fff; border-radius:26px; margin:10px 18px;
+  }
+  .why .wrap { padding:56px 0; }
+  .why h2 { color:#fff; }
+  .why .sec-sub { color:#9db2c4; }
+  .why .cols .card {
+    background:rgba(255,255,255,.06); box-shadow:none; color:#c9d8e4;
+    border:1px solid rgba(255,255,255,.10); backdrop-filter:blur(6px);
+  }
+  .why .card:hover { background:rgba(255,255,255,.10); }
+  .why .card h3 { color:#fff; }
+
+  /* ===== form ===== */
+  .formcard {
+    background:#fff; border-radius:20px; padding:28px; max-width:640px;
+    box-shadow:0 10px 34px rgba(20,40,60,.12); border:1px solid #eef2f6;
+  }
+  .formcard label { display:block; font-size:13.5px; font-weight:700; margin:15px 0 6px; color:#0e2233; }
+  .formcard input, .formcard textarea {
+    width:100%; padding:13px 15px; border:1.5px solid #ccd6df; border-radius:11px; font-size:15px; font-family:inherit;
+    transition:border-color .15s, box-shadow .15s; background:#fbfcfe;
+  }
+  .formcard input:focus, .formcard textarea:focus {
+    outline:none; border-color:#f2760b; box-shadow:0 0 0 3px rgba(242,118,11,.15); background:#fff;
+  }
+  .formcard textarea { min-height:92px; resize:vertical; }
+  .formcard .btns { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+  .note { font-size:13px; color:#68727c; margin-top:12px; }
+  .warn {
+    background:#fff6e8; border:1px solid #f2c98a; color:#7a4a00;
+    border-radius:10px; padding:10px 14px; font-size:13px; margin-top:14px;
+  }
+
+  /* ===== emergency ===== */
+  .emergency {
+    background:linear-gradient(120deg,#8f1d1d,#c0392b); color:#fff;
+    border-radius:20px; padding:26px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+    box-shadow:0 12px 30px rgba(143,29,29,.35);
+  }
+  .emergency h3 { font-size:clamp(18px,3.6vw,23px); margin-bottom:6px; }
+  .emergency p { color:#ffd9d2; font-size:14.5px; max-width:560px; }
+  .emergency .btn { background:#fff; color:#b3361f; box-shadow:0 6px 16px rgba(0,0,0,.25); flex:none; }
+  .emergency .btn:hover { filter:brightness(.96); }
+
+  /* ===== reviews ===== */
+  .rstars { color:#f2a20b; font-size:15px; letter-spacing:2px; margin-bottom:8px; }
+  .rtext { color:#3d4a56; font-size:15px; margin-bottom:12px; }
+  .rauthor { font-weight:800; color:#0e2233; font-size:14.5px; }
+  .rmeta { font-size:13px; color:#8a95a0; }
+
+  /* ===== admin: отзывы ===== */
+  .rev-actions { display:flex; gap:8px; margin-top:14px; }
+  .adm-mini {
+    background:#eef2f6; border:1px solid #d7dee6; border-radius:9px; padding:7px 13px;
+    font-size:13px; font-weight:700; cursor:pointer; color:#3d4a56; font-family:inherit;
+    transition:background .15s;
+  }
+  .adm-mini:hover { background:#e2e9f0; }
+  .adm-mini.red { color:#b3361f; border-color:#f0c4bd; background:#fdf1ef; }
+  .adm-mini.red:hover { background:#fbe4e0; }
+  .admtop { display:none; gap:10px; flex-wrap:wrap; margin:0 0 20px; }
+  .admtop.on { display:flex; }
+  .addrev {
+    border:2px dashed #c9d3dc; border-radius:16px; display:flex; align-items:center; justify-content:center;
+    min-height:150px; cursor:pointer; color:#68727c; font-weight:800; font-size:15px; transition:border-color .15s, color .15s;
+  }
+  .addrev:hover { border-color:#f2760b; color:#f2760b; }
+
+  /* ===== zone ===== */
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip {
+    background:#fff; border:1px solid #e3e8ee; border-radius:999px; padding:9px 17px;
+    font-size:14px; font-weight:600; color:#3d4a56; box-shadow:0 2px 8px rgba(20,40,60,.06);
+  }
+  .chipline { margin-top:14px; font-size:14px; color:#5b6b7a; }
+
+  /* ===== floating call button ===== */
+  .fab {
+    position:fixed; right:18px; bottom:18px; z-index:60;
+    width:58px; height:58px; border-radius:50%; display:none; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#f2760b,#ff9436); color:#fff; font-size:26px;
+    box-shadow:0 8px 24px rgba(242,118,11,.5); animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow:0 8px 24px rgba(242,118,11,.5), 0 0 0 0 rgba(242,118,11,.45); }
+    70% { box-shadow:0 8px 24px rgba(242,118,11,.5), 0 0 0 16px rgba(242,118,11,0); }
+    100% { box-shadow:0 8px 24px rgba(242,118,11,.5), 0 0 0 0 rgba(242,118,11,0); }
+  }
+  @media (max-width:700px){ .fab { display:flex; } }
+
+  footer { background:#0a1a29; color:#8fa3b5; padding:30px 0; font-size:14px; text-align:center; }
+  footer b { color:#fff; }
+  footer a { color:#f2760b; }
+  @media (max-width:560px){ .formcard .btns { grid-template-columns:1fr; } section { padding:44px 0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hrow">
+    <div class="logo">СВОЙ <span>МАСТЕР</span></div>
+    <a class="hphone" href="tel:+79000000000">+7 (900) 000-00-00</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">⚡ Приезжаем в день обращения</div>
+    <h1>Сантехника и электрика в Саратове — <em>починим сегодня</em></h1>
+    <p>Замена смесителей и унитазов, устранение засоров, бойлеры, розетки, выключатели, щитки и проводка. Честные цены до начала работ, гарантия на выполненное.</p>
+    <a class="btn" href="#zayavka">Вызвать мастера</a>
+    <a class="btn ghost" href="#uslugi">Услуги и цены</a>
+    <div class="badges">
+      <div class="badge">🛠️ Опыт — более 10 лет</div>
+      <div class="badge">📋 Смета до начала работ</div>
+      <div class="badge">🧾 Чек и гарантия</div>
+      <div class="badge">⏰ Ежедневно 8:00–21:00</div>
+    </div>
+  </div>
+</div>
+
+<section id="uslugi">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Услуги и цены <span class="accent">в Саратове</span></h2></div>
+    <p class="sec-sub reveal">Ориентировочные цены — итоговая стоимость зависит от объёма и материалов. Точную смету мастер называет на месте до начала работ, без скрытых доплат.</p>
+    <div class="cols">
+      <div class="card reveal">
+        <h3><span class="ico orange">🚿</span>Сантехника</h3>
+        <ul>
+          <li>Замена смесителя <b>от 800 ₽</b></li>
+          <li>Установка/замена унитаза <b>от 1 200 ₽</b></li>
+          <li>Устранение засора <b>от 1 000 ₽</b></li>
+          <li>Установка бойлера <b>от 1 500 ₽</b></li>
+          <li>Замена труб, стояки <b>от 1 500 ₽/точка</b></li>
+          <li>Радиаторы и отопление <b>от 2 000 ₽</b></li>
+          <li>Подключение стиральной/посудомоечной машины <b>от 900 ₽</b></li>
+          <li>Замена полотенцесушителя <b>от 1 800 ₽</b></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="ico blue">💡</span>Электрика</h3>
+        <ul>
+          <li>Замена розетки <b>от 500 ₽</b></li>
+          <li>Замена выключателя <b>от 400 ₽</b></li>
+          <li>Установка люстры/светильника <b>от 800 ₽</b></li>
+          <li>Сборка щитка, автоматы <b>от 2 500 ₽</b></li>
+          <li>Прокладка проводки <b>от 250 ₽/точка</b></li>
+          <li>Поиск неисправностей, короткое замыкание <b>от 1 000 ₽</b></li>
+          <li>Подключение варочной панели, духовки <b>от 1 200 ₽</b></li>
+          <li>Заземление, УЗО, реле напряжения <b>от 1 500 ₽</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="emergency reveal">
+      <div>
+        <h3>🚨 Прорвало трубу? Выбило автомат? Нет света?</h3>
+        <p>Принимаем срочные и аварийные вызовы — приедем как можно быстрее, без наценки за «срочность».</p>
+      </div>
+      <a class="btn" href="tel:+79173064859">Позвонить срочно</a>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Почему нас выбирают</h2></div>
+    <div class="cols">
+      <div class="card reveal"><h3>⏱️ Быстро</h3><p>Выезд в день обращения или на удобное время. Оперативно решаем аварийные ситуации: прорвало трубу, выбило автомат, нет света.</p></div>
+      <div class="card reveal"><h3>💰 Честно</h3><p>Цена фиксируется до начала работ. Материалы можно закупить самим или мы привезём свои — с чеками.</p></div>
+      <div class="card reveal"><h3>✅ С гарантией</h3><p>Гарантия на выполненные работы. Если что-то пошло не так по нашей вине — исправим бесплатно.</p></div>
+      <div class="card reveal"><h3>🧹 Аккуратно</h3><p>Работаем без грязи и мусора, после себя прибираем. Бережно относимся к мебели и покрытиям.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Как мы работаем</h2></div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><b>Заявка</b><p>Позвоните или оставьте заявку — уточним задачу и подберём время.</p></div>
+      <div class="step reveal"><div class="num">2</div><b>Осмотр и смета</b><p>Мастер на месте оценивает объём и называет точную цену до начала работ.</p></div>
+      <div class="step reveal"><div class="num">3</div><b>Выполнение</b><p>Делаем работу аккуратно и с нужным инструментом. Материалы — с чеками.</p></div>
+      <div class="step reveal"><div class="num">4</div><b>Проверка и оплата</b><p>Проверяем результат вместе, даём гарантию. Оплата после выполнения.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="otzyvy">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Отзывы клиентов</h2></div>
+    <p class="sec-sub reveal">Примеры отзывов — свои добавляйте и правьте через ссылку «Редактировать отзывы» внизу страницы.</p>
+    <div class="admtop" id="admTop">
+      <button class="adm-mini" onclick="resetReviews()">↩ Вернуть исходные</button>
+      <button class="adm-mini" onclick="exportReviewsFile()">⬇ Скачать обновлённый файл</button>
+      <button class="adm-mini" onclick="toggleAdmin()">✕ Выйти из редактирования</button>
+    </div>
+    <div class="cols" id="revGrid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Зона выезда</h2></div>
+    <p class="sec-sub reveal">Работаем по Саратову и пригороде. Выезд в соседние города — по договорённости.</p>
+    <div class="chips reveal">
+      <span class="chip">Заводской</span>
+      <span class="chip">Кировский</span>
+      <span class="chip">Ленинский</span>
+      <span class="chip">Октябрьский</span>
+      <span class="chip">Фрунзенский</span>
+      <span class="chip">Волжский</span>
+      <span class="chip">Энгельс — по договорённости</span>
+    </div>
+    <p class="chipline reveal">Выезд по городу бесплатный, если заказ подтверждается. Дальние районы — уточняйте по телефону.</p>
+  </div>
+</section>
+
+<section id="zayavka">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Оставить заявку</h2></div>
+    <p class="sec-sub reveal">Опишите задачу — перезвоним и подскажем по стоимости и срокам.</p>
+    <div class="formcard reveal">
+      <label for="fName">Ваше имя</label>
+      <input id="fName" placeholder="Например: Иван">
+      <label for="fPhone">Телефон</label>
+      <input id="fPhone" type="tel" placeholder="+7 (___) ___-__-__">
+      <label for="fText">Что нужно сделать</label>
+      <textarea id="fText" placeholder="Например: замена смесителя на кухне, Саратов"></textarea>
+      <div class="btns">
+        <button class="btn green" onclick="sendWA()">Написать в WhatsApp</button>
+        <button class="btn blue" onclick="copyOrder()">Скопировать заявку</button>
+      </div>
+      <div class="note">Нажимая кнопку, вы соглашаетесь с обработкой указанных данных для связи по заявке.</div>
+      <div class="warn" id="phoneWarn" style="display:none">Владельцу сайта: задайте свой номер телефона в настройках файла (строка PHONE в начале скрипта) — кнопки связи заработают автоматически.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Свой Мастер</b> — сантехника и электрика, Саратов</div>
+    <div style="margin-top:6px">Ежедневно 8:00–21:00 · Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></div>
+    <div style="margin-top:10px;font-size:12px">Демонстрационный сайт. Замените название и цены перед публикацией. <a href="#" onclick="toggleAdmin();return false" style="color:#f2760b">Редактировать отзывы</a></div>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+79000000000" aria-label="Позвонить">📞</a>
+
+<script>
+/* ==================== НАСТРОЙКИ ВЛАДЕЛЬЦА ==================== */
+const PHONE = '79173064859';   // ← замените на свой номер в формате 7XXXXXXXXXX (без +, без скобок)
+const PHONE_PRETTY = '+7 (917) 306-48-59'; // ← красивый вид номера для отображения
+/* ============================================================ */
+
+(function(){
+  // обновить номер в шапке, футере и плавающей кнопке
+  const tel = document.querySelectorAll('a[href="tel:+79000000000"]');
+  tel.forEach(a => a.href = 'tel:+' + PHONE);
+  tel.forEach(a => { if (a.textContent.includes('000')) a.textContent = PHONE_PRETTY; });
+  if (PHONE === '79000000000') document.getElementById('phoneWarn').style.display = 'block';
+})();
+
+// плавное появление блоков при прокрутке
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('visible')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  }, { threshold:.12 });
+  els.forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    io.observe(el);
+  });
+})();
+
+/* ==================== ОТЗЫВЫ ==================== */
+/* REVIEWS_DATA_START */
+const REVIEWS = [
+  {stars:5, name:'Ольга', meta:'Заводской район · Устранение засора, замена смесителя', text:'«Засор был на кухне, приехали в тот же день, всё прочистили и заодно поменяли смеситель. Аккуратно, без грязи, цена как договаривались.»'},
+  {stars:5, name:'Сергей', meta:'Ленинский район · Проводка, автоматы', text:'«Выбивало автомат, нашёл причину — старая проводка на кухне. Заменил линию, объяснил, что и почему. Всё работает, приборы больше не отключает.»'},
+  {stars:5, name:'Дмитрий', meta:'Волжский район · Установка бойлера', text:'«Ставил бойлер: пришёл со своим инструментом, накрутил всё за пару часов, показал, как пользоваться. Чек на материалы отдал.»'}
+];
+/* REVIEWS_DATA_END */
+const REVIEWS_KEY = 'sm_reviews_v1';
+let adminMode = false;
+
+function getReviews(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY));
+    if (Array.isArray(saved)) return saved;
+  } catch(e) {}
+  return REVIEWS;
+}
+function saveReviews(list){ localStorage.setItem(REVIEWS_KEY, JSON.stringify(list)); }
+
+function renderReviews(){
+  const grid = document.getElementById('revGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  getReviews().forEach((r, i) => {
+    const card = document.createElement('div');
+    card.className = 'card reveal visible';
+    const stars = '★'.repeat(r.stars) + '☆'.repeat(Math.max(0, 5 - r.stars));
+    card.innerHTML = '<div class="rstars">' + stars + '</div><p class="rtext"></p><div class="rauthor"></div><div class="rmeta"></div>';
+    card.querySelector('.rtext').textContent = r.text;
+    card.querySelector('.rauthor').textContent = r.name;
+    card.querySelector('.rmeta').textContent = r.meta;
+    if (adminMode) {
+      const acts = document.createElement('div');
+      acts.className = 'rev-actions';
+      const be = document.createElement('button');
+      be.className = 'adm-mini'; be.textContent = '✏️ Изменить';
+      be.onclick = function(){ editReview(i); };
+      const bd = document.createElement('button');
+      bd.className = 'adm-mini red'; bd.textContent = '🗑 Удалить';
+      bd.onclick = function(){ delReview(i); };
+      acts.appendChild(be); acts.appendChild(bd);
+      card.appendChild(acts);
+    }
+    grid.appendChild(card);
+  });
+  if (adminMode) {
+    const add = document.createElement('div');
+    add.className = 'addrev'; add.textContent = '+ Добавить отзыв';
+    add.onclick = addReview;
+    grid.appendChild(add);
+  }
+}
+
+function toggleAdmin(){
+  adminMode = !adminMode;
+  document.getElementById('admTop').classList.toggle('on', adminMode);
+  renderReviews();
+  document.getElementById('otzyvy').scrollIntoView({behavior:'smooth'});
+}
+function addReview(){
+  const name = prompt('Имя клиента:', '');
+  if (name === null) return;
+  const meta = prompt('Район и услуга (например: Ленинский район · Замена смесителя):', '');
+  if (meta === null) return;
+  const text = prompt('Текст отзыва:', '');
+  if (text === null) return;
+  const list = getReviews();
+  list.push({stars:5, name: name.trim() || 'Клиент', meta: meta.trim(), text: text.trim()});
+  saveReviews(list); renderReviews();
+}
+function editReview(i){
+  const list = getReviews();
+  const r = list[i];
+  const name = prompt('Имя клиента:', r.name); if (name === null) return;
+  const meta = prompt('Район и услуга:', r.meta); if (meta === null) return;
+  const text = prompt('Текст отзыва:', r.text); if (text === null) return;
+  list[i] = {stars: r.stars, name: name.trim() || r.name, meta: meta.trim(), text: text.trim() || r.text};
+  saveReviews(list); renderReviews();
+}
+function delReview(i){
+  if (!confirm('Удалить этот отзыв?')) return;
+  const list = getReviews();
+  list.splice(i, 1);
+  saveReviews(list); renderReviews();
+}
+function resetReviews(){
+  if (!confirm('Вернуть исходные отзывы из файла?')) return;
+  localStorage.removeItem(REVIEWS_KEY);
+  renderReviews();
+}
+function exportReviewsFile(){
+  const data = JSON.stringify(getReviews());
+  let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  html = html.replace(/\/\* REVIEWS_DATA_START \*\/[\s\S]*?\/\* REVIEWS_DATA_END \*\//,
+    '/* REVIEWS_DATA_START */\nconst REVIEWS = ' + data + ';\n/* REVIEWS_DATA_END */');
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'plumbing-electric-services.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  alert('Файл с сохранёнными отзывами скачан. Замените им прежний файл на хостинге — тогда правки увидят все посетители.');
+}
+renderReviews();
+
+function orderText(){
+  const name = document.getElementById('fName').value.trim() || '—';
+  const phone = document.getElementById('fPhone').value.trim() || '—';
+  const text = document.getElementById('fText').value.trim() || 'консультация';
+  return 'Заявка с сайта\nИмя: ' + name + '\nТелефон: ' + phone + '\nЗадача: ' + text;
+}
+function sendWA(){
+  if (!PHONE || PHONE === '79000000000') { document.getElementById('phoneWarn').style.display = 'block'; return; }
+  window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(orderText()), '_blank');
+}
+function copyOrder(){
+  const t = orderText();
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alert('Заявка скопирована — вставьте её в WhatsApp/Telegram или SMS'));
+  else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); alert('Заявка скопирована'); }
+}
+</script>
+</body>
+</html>
